@@ -283,6 +283,23 @@ summary:focus-visible {
    color: var(--color-text);
  }
 
+ /* 導入文の下に置く埋め込み動画（参加案内ページ）。
+    iframeは既定で固有サイズ（300×150px）と枠線を持つため、
+    親要素の横幅いっぱい・16:9の比率で表示されるよう上書きする。 */
+ .page-intro__video {
+   margin-top: var(--space-5);
+   aspect-ratio: 16 / 9;
+   border-radius: var(--radius-md);
+   overflow: hidden;
+   background-color: var(--color-overlay-strong);
+ }
+ .page-intro__video iframe {
+   display: block;
+   width: 100%;
+   height: 100%;
+   border: 0;
+ }
+
  /* ---------- 参加資格・注意事項 ----------
     各ブロックの区切りは上罫線（border-top）で表現する。
     余白（padding-top）はlayout.css側で既に指定済みのため、
